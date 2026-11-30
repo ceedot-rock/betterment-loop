@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "betterment-loop"
+version = "0.1.0"
+description = "Measured, reversible codebase improvement loops (harness + playbook)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[project.scripts]
+betterment-loop = "betterment_loop:main"
+
+[tool.setuptools]
+py-modules = ["betterment_loop"]
