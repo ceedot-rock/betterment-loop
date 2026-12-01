@@ -1,21 +1,61 @@
-MIT License
+Slid Phi Labs Commercial License — betterment-loop
+Copyright (c) 2026 Slid Phi Labs, Inc. / Corey Ptaszenski (Corey Robert Ptaszenski).
 
-Copyright (c) 2026 the betterment-loop contributors
+All rights reserved except as granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Versions of betterment-loop published under the MIT License before this
+file (0.1.0 and the 0.2.0 tree as of 2026-12-01) remain available under
+MIT for those specific published commits only. This license covers this
+tree and all future versions. Cloning, forking, or reading this
+repository does not by itself grant a license to use, copy, modify, or
+distribute the software in production or for a commercial purpose.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Grant. With a valid paid seat for SKU `betterment-loop`
+   ($25/month or $250/year), you may use, modify, and deploy
+   betterment-loop (harness, playbook, templates, and docs in this
+   tree) inside your products, services, and internal agent workflows
+   for the paid term. Source access, if any, is per-seat and may be
+   withdrawn when the seat ends.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. No redistribution. You may not share, publish, sublicense, sell,
+   mirror, or otherwise distribute betterment-loop source or
+   derivatives, except as embedded inside your own product or service
+   under the seat. Private-repo or seat-holder access is
+   non-transferable.
+
+3. No competing service. You may not offer betterment-loop or a
+   derivative as a public “betterment loop as a service” / measured
+   improvement SaaS except under a separate written deal with
+   Slid Phi Labs, Inc.
+
+4. No trademark license for betterment-loop, Betterment Loop,
+   Slid Phi, or Slid Phi Labs. Seats grant no brand rights.
+
+5. Not licensed by this file: signing keys, production credentials,
+   private lab receipts, Combined GC / private compression engines,
+   unpublished methods, and anything outside this repository.
+
+6. Patents and trade secrets. Nothing in this file is a patent
+   license. Unpublished methods and operator practice remain trade
+   secrets of Slid Phi Labs, Inc.
+
+7. Term and renewal. The seat runs month-to-month or year-to-year as
+   invoiced. Renewal is at the then-current schedule price unless a
+   written quote says otherwise. When the seat ends, production use
+   of this tree must stop; historical MIT commits stay MIT.
+
+8. Contact and checkout. Seats: corey@slidphilabs.com.
+   Price book / machine terms when listed:
+   https://www.slidphilabs.com/licensing.json
+   https://www.slidphilabs.com/pricing
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY.
+
+Legal identity
+- Trade name: Slid Phi Labs
+- Public author / copyright: Slid Phi Labs, Inc
+- Legal name on manuscript: Corey Robert Ptaszenski

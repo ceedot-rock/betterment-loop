@@ -1,0 +1,30 @@
+Slid Phi Labs, Inc Commercial License — betterment-loop seat
+Copyright (c) 2026 Slid Phi Labs, Inc.
+
+If you have a valid paid seat for betterment-loop (SKU
+`betterment-loop`), you may use, modify, and deploy betterment-loop
+in a product or internal workflow without open-source redistribution
+obligations for the paid term.
+
+## Pricing (2026-12-01)
+
+| SKU | Term | Price |
+|-----|------|-------|
+| `betterment-loop` | month | **$25** |
+| `betterment-loop-year` | year | **$250** |
+
+One seat covers one organization (or one solo operator) for harness +
+playbook use. Competing hosted “loop as a service” needs a separate
+written deal.
+
+Checkout / invoice: corey@slidphilabs.com  
+Machine terms when listed: https://www.slidphilabs.com/licensing.json
+
+No trademark license for betterment-loop, Betterment Loop, or
+Slid Phi Labs.
+
+This grant never includes Combined GC, LBR1 / splb / ASMD, AWARE
+encoder source, Chamber kernel, Agent-Rider signing keys, or PSI
+unless the invoice names them.
+
+See also: LICENSE (governing file for this tree).

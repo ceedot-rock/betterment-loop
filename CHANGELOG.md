@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-01
+
+Commercial license flip.
+
+- Governing license: Slid Phi Labs Commercial License (`LICENSE`)
+- Seat: SKU `betterment-loop` **$25/mo** · `betterment-loop-year` **$250/yr**
+- `LICENSE.COMMERCIAL`, `PRICING.md`, `LICENSE.MIT-HISTORICAL` (0.1.0 / pre-flip 0.2.0 only)
+- NOTICE / README / pyproject updated
+
 ## 0.2.0 — 2026-12-01
 
 Meta betterment ×33 on the harness itself.

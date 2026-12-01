@@ -83,4 +83,12 @@ Optional `timeout_sec` aborts hung test/gate/bench commands (exit 124).
 - Documents can be the full work surface (audit → fix → `BETTERMENT-N.md`).
 - Nothing is pushed or published until the repo owner says so.
 
-MIT licensed. Case study code keeps its upstream licenses.
+## License and pricing
+
+**Commercial seat:** SKU `betterment-loop` — **$25/month** or **$250/year**.
+See [PRICING.md](PRICING.md), [LICENSE](LICENSE), and
+[LICENSE.COMMERCIAL](LICENSE.COMMERCIAL). Contact: corey@slidphilabs.com.
+
+Historical MIT applies only to published 0.1.0 / pre-flip 0.2.0 commits
+([LICENSE.MIT-HISTORICAL](LICENSE.MIT-HISTORICAL)). Case-study code
+(python-semver and peers) keeps its upstream licenses.

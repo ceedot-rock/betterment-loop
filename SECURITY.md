@@ -20,6 +20,11 @@ Product: **betterment-loop** (local CLI harness + playbook). Honesty stamp 2026-
 
 **Local CLI only.** No HTTP server, no Bearer, no network auth surface. Push / Fly / Stripe / paid rails stay owner-gated (see PLAYBOOK.md).
 
+## License
+
+Commercial seat required for current-tree production use — SKU
+`betterment-loop` ($25/mo). See `LICENSE` / `PRICING.md`.
+
 ## Owner
 
-Support: corey@slidphilabs.com / Slid Phi Labs board.
+Support / seats: corey@slidphilabs.com / Slid Phi Labs board.
