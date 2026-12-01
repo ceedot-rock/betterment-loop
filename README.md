@@ -1,10 +1,10 @@
 # betterment-loop
 
-Improve any codebase in small, measured, reversible passes — with an
-agent doing the typing and receipts for every claim.
+Improve any codebase **or document** in small, measured, reversible
+passes — with an agent doing the typing and receipts for every claim.
 
 The loop in one line: **baseline → (profile → one change → tests +
-gates + benchmark → commit or revert) × N → head-to-head report.**
+gates + benchmark → commit or revert) × N → report → seal.**
 
 ## Quickstart
 
@@ -25,31 +25,53 @@ python betterment_loop.py pass "hoist dispatch table" --repo <repo>
 git -C <repo> add <files> && git -C <repo> commit -m "pass 1/N: hoist dispatch table"
 # ...repeat...
 python betterment_loop.py report --repo <repo>
+python betterment_loop.py status --repo <repo>
+python betterment_loop.py seal -n N --repo <repo> --notes "summary"
 ```
+
+## Commands
+
+| command | purpose |
+|---|---|
+| `init` | clone/open repo, create loop branch, seed `.betterment.json` |
+| `baseline` | measure tests + gates + bench; journal as `baseline` |
+| `pass "<title>"` | measure one completed pass; warn if tree dirty |
+| `report` | write `LOOP_REPORT.md` (oriented ratios) |
+| `status` | journal summary + unhealthy labels |
+| `seal` | write `BETTERMENT-N.md` from the journal |
 
 ## What's in the box
 
 | file | purpose |
 |---|---|
-| `betterment_loop.py` | stdlib-only harness: init / baseline / pass / report |
-| `PLAYBOOK.md` | the discipline: ground rules, loop steps, agent kickoff prompt |
-| `templates/bench_template.py` | copy-paste micro-benchmark skeleton (`name value` lines) |
-| `examples/python-semver.md` | worked case study: 20 passes on python-semver |
-| `tests/` | harness self-tests (`python -m pytest` or `unittest`) |
+| `betterment_loop.py` | stdlib-only harness (v0.2.0) |
+| `PLAYBOOK.md` | discipline: ground rules, loop steps, agent kickoff |
+| `templates/bench_template.py` | micro-benchmark skeleton (`name value` lines) |
+| `examples/` | worked case studies |
+| `SECURITY.md` / `NOTICE` / `CHANGELOG.md` | honesty + attribution |
+| `tests/` | harness self-tests (`python -m pytest`) |
 
 ## Bench contract
 
-Your benchmark command prints one metric per line, lower is better:
+Your benchmark command prints one metric per line. **Lower is better**
+unless the metric name is listed in `.betterment.json` →
+`higher_is_better`:
 
 ```text
 parse 1.145
 compare 0.255
+throughput 1200
 ```
 
-The harness parses those lines into the journal
-(`.betterment/journal.json` in the target repo) and renders baseline-
-vs-final ratios in `LOOP_REPORT.md`. Absolute numbers drift with
-machine load; ratios from a same-session head-to-head are the evidence.
+```json
+{ "higher_is_better": ["throughput"] }
+```
+
+The harness journals metrics in `.betterment/journal.json` and renders
+baseline-vs-final ratios in `LOOP_REPORT.md`. Absolute numbers drift
+with machine load; same-session ratios are the evidence.
+
+Optional `timeout_sec` aborts hung test/gate/bench commands (exit 124).
 
 ## Principles
 
@@ -58,6 +80,7 @@ machine load; ratios from a same-session head-to-head are the evidence.
 - Gates (lint/types) are judged as *deltas vs the untouched base*,
   with the project's pinned tool versions.
 - A measured regression is reverted and recorded — dead ends are data.
+- Documents can be the full work surface (audit → fix → `BETTERMENT-N.md`).
 - Nothing is pushed or published until the repo owner says so.
 
 MIT licensed. Case study code keeps its upstream licenses.

@@ -1,0 +1,8 @@
+betterment-loop
+Copyright (c) 2026 the betterment-loop contributors
+Slid Phi Labs Inc. maintains a working copy used for lab product loops.
+
+Licensed under the MIT License — see LICENSE.
+
+Third-party case-study code (for example python-semver) keeps its
+upstream licenses; this toolkit does not relicense those projects.

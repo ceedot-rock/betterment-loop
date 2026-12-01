@@ -4,14 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "betterment-loop"
-version = "0.1.0"
-description = "Measured, reversible codebase improvement loops (harness + playbook)"
+version = "0.2.0"
+description = "Measured, reversible improvement loops for codebases and documents (harness + playbook)"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
+keywords = ["betterment", "benchmark", "refactor", "playbook", "agent"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Environment :: Console",
+  "Topic :: Software Development :: Quality Assurance",
+]
 
 [project.scripts]
 betterment-loop = "betterment_loop:main"
+
+[project.urls]
+Homepage = "https://github.com/ceedot-rock/betterment-loop"
 
 [tool.setuptools]
 py-modules = ["betterment_loop"]

@@ -3,6 +3,9 @@
 Copy into the target repo, fill in your hot paths, keep the output
 format: one ``name value`` line per metric (microseconds per op,
 best of 5 repeats). The harness parses these lines automatically.
+
+Lower is better by default. If a metric should grow (throughput,
+score), list its name in ``.betterment.json`` → ``higher_is_better``.
 """
 import sys
 import timeit
