@@ -1,0 +1,9 @@
+{
+  "name": "betterment-loop",
+  "test_cmd": ["python", "-m", "pytest", "tests", "-q"],
+  "bench_cmd": ["python", "scripts/smoke_pricing.py"],
+  "gate_cmds": [],
+  "higher_is_better": ["pricing_ok"],
+  "timeout_sec": 120,
+  "notes": "Dogfood config for the harness repo itself (meta ×3 / 0.3.1)."
+}

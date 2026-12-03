@@ -9,6 +9,10 @@ seal; this playbook is the discipline around it.
 
 ## Ground rules
 
+0. **Dogfood the harness.** This repo ships `.betterment.json` pointing at
+   `pytest` + `scripts/smoke_pricing.py`. Run `python betterment_loop.py baseline`
+   here when changing the toolkit itself.
+
 1. **One pass, one commit.** Each pass changes one hot path, one
    contract, or one document honesty gap. If it cannot be described
    in one sentence, split it.
