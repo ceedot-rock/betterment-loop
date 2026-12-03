@@ -158,8 +158,49 @@ class RatioAndConfig(unittest.TestCase):
             self.assertEqual(code, 127)
             self.assertIn("command not found", out)
 
+
+class MetaDogfood(unittest.TestCase):
+    def test_package_self_config_exists(self) -> None:
+        cfg = json.loads((ROOT / ".betterment.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg.get("name"), "betterment-loop")
+        self.assertIn("test_cmd", cfg)
+        self.assertTrue(cfg.get("bench_cmd"))
+
+    def test_smoke_pricing_ok(self) -> None:
+        code, out = bl.run(
+            [sys.executable, str(ROOT / "scripts" / "smoke_pricing.py")], ROOT
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("pricing_ok 1", out)
+
+    def test_seal_includes_harness_version(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            jdir = repo / ".betterment"
+            jdir.mkdir()
+            (jdir / "journal.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "label": "baseline",
+                            "sha": "abc",
+                            "tests_pass": True,
+                            "time": "t",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                bl.main(["seal", "-n", "3", "--repo", str(repo), "--notes", "meta"]),
+                0,
+            )
+            text = (repo / "BETTERMENT-3.md").read_text(encoding="utf-8")
+            self.assertIn(f"betterment-loop `{bl.__version__}`", text)
+            self.assertIn("meta", text)
+
     def test_version_constant(self) -> None:
-        self.assertEqual(bl.__version__, "0.3.0")
+        self.assertEqual(bl.__version__, "0.3.1")
 
     def test_atomic_save_journal(self) -> None:
         with tempfile.TemporaryDirectory() as td:

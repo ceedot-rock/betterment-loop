@@ -31,7 +31,7 @@ import tempfile
 import time
 from pathlib import Path
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 CONFIG = ".betterment.json"
 JOURNAL = ".betterment/journal.json"
@@ -349,6 +349,7 @@ def cmd_seal(args: argparse.Namespace) -> int:
         f"# Betterment loop ×{n}",
         "",
         f"Sealed: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}",
+        f"Harness: betterment-loop `{__version__}`",
         f"Repo: `{repo}`",
         "Gates: no push / Fly / Stripe / paid rails unless the owner said so.",
         "",

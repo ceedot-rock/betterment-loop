@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026-12-03
+
+Meta betterment ×3 on the harness repo itself.
+
+- Dogfood `.betterment.json` (pytest + `scripts/smoke_pricing.py`)
+- Seal footer includes harness `__version__`
+- Pricing/version consistency smoke + test
+- Journal: `BETTERMENT-36.md` (33 + 3)
+
 ## 0.3.0 — 2026-12-01
 
 Commercial license flip.
