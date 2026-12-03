@@ -85,7 +85,7 @@ Optional `timeout_sec` aborts hung test/gate/bench commands (exit 124).
 
 ## License and pricing
 
-**Commercial seat:** SKU `betterment-loop` — **$25/month** or **$250/year**.
+**Commercial seat:** SKU `betterment-loop` — **$25/month** · SKU `betterment-loop-year` — **$250/year**.
 See [PRICING.md](PRICING.md), [LICENSE](LICENSE), and
 [LICENSE.COMMERCIAL](LICENSE.COMMERCIAL). Contact: corey@slidphilabs.com.
 

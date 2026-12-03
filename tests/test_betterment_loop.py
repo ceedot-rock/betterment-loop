@@ -200,7 +200,7 @@ class MetaDogfood(unittest.TestCase):
             self.assertIn("meta", text)
 
     def test_version_constant(self) -> None:
-        self.assertEqual(bl.__version__, "0.3.0")
+        self.assertEqual(bl.__version__, "0.3.1")
 
     def test_atomic_save_journal(self) -> None:
         with tempfile.TemporaryDirectory() as td:
