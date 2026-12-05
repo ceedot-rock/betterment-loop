@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import locale
 import os
 import subprocess
 import sys
@@ -46,8 +47,12 @@ def run(cmd: list[str], cwd: Path, timeout: float | None = None) -> tuple[int, s
     except FileNotFoundError as e:
         return 127, f"command not found: {e.filename or cmd[0]}"
     except subprocess.TimeoutExpired as e:
-        out = (e.stdout or "") + (e.stderr or "")
-        return 124, out + "\n[timeout]"
+        parts = (
+            part.decode(locale.getpreferredencoding(False), errors="replace")
+            if isinstance(part, bytes) else part
+            for part in (e.stdout, e.stderr) if part
+        )
+        return 124, "".join(parts) + "\n[timeout]"
     return proc.returncode, (proc.stdout or "") + (proc.stderr or "")
 
 

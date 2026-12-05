@@ -214,6 +214,12 @@ class MetaDogfood(unittest.TestCase):
 
 
 class TimeoutPath(unittest.TestCase):
+    def test_timeout_retains_partial_byte_output(self) -> None:
+        cmd = [sys.executable, "-c", "pass"]
+        error = subprocess.TimeoutExpired(cmd, 1, output=b"partial", stderr=b" detail")
+        with mock.patch("betterment_loop.subprocess.run", side_effect=error):
+            self.assertEqual(bl.run(cmd, ROOT, timeout=1), (124, "partial detail\n[timeout]"))
+
     def test_timeout_returns_124(self) -> None:
         py = sys.executable
         with tempfile.TemporaryDirectory() as td:
