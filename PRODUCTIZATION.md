@@ -241,10 +241,9 @@ than implemented as a bypass key or undocumented exception.
 
 ### 5.2 External license
 
-Retain source-available commercial licensing unless the owner deliberately
-chooses an open-core reset for a future clean-room kernel. A bundle seat
-grants use of its included kernel features and lenses for the paid term.
-It does not grant:
+BetterLoop is **strictly commercial, closed-license software. It is not
+open source and there is no open-core tier.** A bundle seat grants use of
+its included kernel features and lenses for the paid term. It does not grant:
 
 - redistribution or public mirroring;
 - offering BetterLoop as a competing hosted service;
@@ -252,8 +251,12 @@ It does not grant:
 - private Slid Phi engines, keys, receipts, datasets, or unpublished methods;
 - rights to historical MIT releases beyond their existing MIT terms.
 
-Historical MIT releases remain MIT for those commits. New bundles must
-not imply that those historical rights were revoked.
+Historical MIT releases remain MIT **only for those already-published
+historical commits**. That exception does not extend to the current tree,
+the shared-kernel redesign, future clean-room replacements, lens packs,
+or any new bundle. No current or future BetterLoop code is licensed for
+unpaid production/commercial use merely because it can be viewed, cloned,
+or downloaded.
 
 ### 5.3 Evaluation
 
@@ -326,17 +329,20 @@ security-review costs erase margin.
 
 ## 8. Distribution
 
-1. **Private signed downloads** for commercial source/wheels and bundle
-   manifests, authenticated by purchase entitlement.
-2. **Public package indexes only where license allows:** a public package
-   may contain the CLI shell, schemas, and evaluation loader, but paid lens
-   packs remain private unless the owner chooses public distribution.
-3. **Container image** for CI and clean-room runners, signed and pinned by
-   digest.
-4. **GitHub release artifacts** with checksums and provenance for every
-   bundle version.
+1. **Private signed downloads only** for commercial source, wheels,
+   containers, and bundle manifests, authenticated by purchase entitlement.
+2. **No public software distribution:** do not publish BetterLoop source,
+   wheels, containers, or lens packs to public package indexes or public
+   release artifacts. Public pages may carry documentation, version notes,
+   checksums, and marketing material, but viewing them grants no license.
+3. **Private container registry** for CI and clean-room runners, with
+   signed images pinned by digest and access tied to entitlement.
+4. **Private release artifacts** with checksums and provenance for every
+   bundle version; checksum/manifest publication never includes a public
+   download of the licensed software.
 5. **Marketplace listings later** (GitHub, cloud marketplaces, partner
-   catalogs) only after support and security-review material exists.
+   catalogs) only where fulfillment remains private and entitlement-gated,
+   after support and security-review material exists.
 
 Every release publishes a bundle compatibility matrix. `better_loop_all`
 must fail installation on an untested component combination rather than
@@ -437,7 +443,9 @@ exists.
 2. Does evaluation mean 30 days, a fixed pass count, or both?
 3. Are bundle prices per organization, per operator seat, or hybrid bands?
 4. Which bundle is the first paid design-partner offer: Security or Agents?
-5. Will any future clean-room kernel be dual-licensed/open-core, or does
-   all post-flip code remain commercial-only?
+5. **Settled 2026-12-08:** all current and future BetterLoop kernel and
+   lens code remains strictly commercial-licensed. There will be no
+   open-source, open-core, or dual-license reset. Historical MIT commits
+   are the sole exception and do not expand to later work.
 6. What support response times can the lab actually staff at launch?
 

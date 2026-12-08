@@ -7,7 +7,9 @@
   implementation acceptance tests. Design only; no harness behavior change.
 - Added `PRODUCTIZATION.md`: proposed free internal owner license and paid
   BetterLoop Core, Security, Reliability, Agents, Governance, and All
-  bundles. Proposal only; current pricing and license unchanged.
+  bundles. Licensing direction settled: strictly commercial and closed,
+  with no open-source/open-core tier for current or future code. Proposal
+  only for bundle pricing; current pricing and license unchanged.
 
 ## 0.3.1 — 2026-12-03
 
