@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added `DESIGN.md`: shared-kernel vNext design covering all 20 loop
+  families, safety architecture, schemas, orchestration, migration, and
+  implementation acceptance tests. Design only; no harness behavior change.
+
 ## 0.3.1 — 2026-12-03
 
 Meta betterment ×3 on the harness repo itself.

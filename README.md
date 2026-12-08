@@ -46,6 +46,7 @@ python betterment_loop.py seal -n N --repo <repo> --notes "summary"
 |---|---|
 | `betterment_loop.py` | stdlib-only harness (v0.2.0) |
 | `PLAYBOOK.md` | discipline: ground rules, loop steps, agent kickoff |
+| `DESIGN.md` | vNext design: shared kernel, all 20 loop families, migration |
 | `templates/bench_template.py` | micro-benchmark skeleton (`name value` lines) |
 | `examples/` | worked case studies |
 | `SECURITY.md` / `NOTICE` / `CHANGELOG.md` | honesty + attribution |
