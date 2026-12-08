@@ -5,6 +5,9 @@
 - Added `DESIGN.md`: shared-kernel vNext design covering all 20 loop
   families, safety architecture, schemas, orchestration, migration, and
   implementation acceptance tests. Design only; no harness behavior change.
+- Added `PRODUCTIZATION.md`: proposed free internal owner license and paid
+  BetterLoop Core, Security, Reliability, Agents, Governance, and All
+  bundles. Proposal only; current pricing and license unchanged.
 
 ## 0.3.1 — 2026-12-03
 

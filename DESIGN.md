@@ -5,6 +5,9 @@ Date: 2026-12-08
 Audience: Slid Phi Labs operators, coding agents, and future contributors
 Scope: betterment, hardening, existing lab loop variants, and the missing
 loop families needed to operate software and AI-agent systems safely.
+Companion: [`PRODUCTIZATION.md`](PRODUCTIZATION.md) defines the free
+internal lab license and paid BetterLoop bundles, including
+`better_loop_all` and `better_loop_security`.
 
 ## 1. Decision summary
 
