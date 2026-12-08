@@ -2,9 +2,13 @@
 
 Status: design for implementation
 Date: 2026-12-08
-Audience: Slid Phi Labs operators, coding agents, and future contributors
-Scope: betterment, hardening, existing lab loop variants, and the missing
-loop families needed to operate software and AI-agent systems safely.
+Audience: loop operators, coding agents, contributors, and customers
+running the system inside their own environments
+Scope: betterment, hardening, existing Slid Phi Labs loop variants, and
+the missing loop families needed to operate software and AI-agent systems
+safely. The design is customer-independent: an installation operates on
+its owner's repositories, services, and data without requiring Slid Phi
+Labs infrastructure, accounts, products, or telemetry.
 Companion: [`PRODUCTIZATION.md`](PRODUCTIZATION.md) defines the free
 internal lab license and paid BetterLoop bundles, including
 `better_loop_all` and `better_loop_security`.
@@ -48,6 +52,10 @@ third or fourth copied harness.
    without a server; hosted orchestration is an adapter, not a rewrite.
 7. **Composable loops.** Loops exchange findings through typed handoffs
    instead of silently duplicating or contradicting one another.
+8. **Customer-owned and vendor-independent.** The default deployment runs
+   wholly inside the operator's environment, works offline after install,
+   keeps code/evidence/telemetry under that operator's control, and does
+   not depend on Slid Phi Labs services or adjacent Slid Phi products.
 
 ### Non-goals
 

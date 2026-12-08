@@ -22,6 +22,33 @@ entry points and names remain as compatibility aliases:
 This does not alter the price or license of the current tree until the
 owner approves the packaging and final price book below.
 
+### 1.1 Customer independence — non-negotiable
+
+External customers run BetterLoop entirely against **their own** code,
+infrastructure, AI agents, documents, and operational data. It has no
+operational dependency on Slid Phi Labs:
+
+- no Slid Phi account, cloud service, API, license server, or product is
+  required to run a loop;
+- customer source code, prompts, journals, evidence, benchmarks, secrets,
+  and findings stay inside the customer's chosen environment by default;
+- no telemetry or phone-home is required for licensing; signed
+  entitlements verify locally and offline;
+- the standard product works air-gapped after installation;
+- checks connect directly from the customer's runner to the customer's
+  own repositories and services, never through Slid Phi infrastructure;
+- ArN, Rider, CuNi, PSI/PERsiST, Chamber, and other Slid Phi products are
+  optional adapters or reference targets, never prerequisites;
+- vendor-neutral operation covers the customer's Git host, CI, cloud,
+  identity provider, languages, MCP servers, and agent frameworks;
+- Slid Phi receives customer material only when the customer explicitly
+  exports a redacted seal or grants access under a separate support,
+  design-partner, implementation, or managed-services agreement.
+
+Slid Phi's free internal use is only a licensing entitlement. The lab runs
+the same kernel and lens packs against lab-owned targets; there is no
+hidden internal edition and no customer data path back to the lab.
+
 ## 2. Packaging principle
 
 Customers buy **outcomes and risk ownership**, not loop count:
