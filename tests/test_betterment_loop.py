@@ -77,10 +77,17 @@ class HarnessEndToEnd(unittest.TestCase):
         bl.main(["init", str(self.repo)])
         cfg_path = self.repo / ".betterment.json"
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        cfg["test_cmd"] = [py, "-c", "raise SystemExit(3)"]
+        cfg["test_cmd"] = [py, "-c", "pass"]
         cfg["bench_cmd"] = None
         cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
-        self.assertEqual(bl.main(["pass", "broken", "--repo", str(self.repo)]), 1)
+        self.assertEqual(bl.main(["baseline", "--repo", str(self.repo)]), 0)
+        cfg["test_cmd"] = [py, "-c", "raise SystemExit(3)"]
+        cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+        self.assertEqual(
+            bl.main(["pass", "broken", "--repo", str(self.repo), "--allow-dirty"]), 1
+        )
+        entries = bl.load_journal(self.repo)
+        self.assertFalse(entries[-1]["counted"])
 
     def test_init_seeds_gitignore_and_new_keys(self) -> None:
         self._configure()
@@ -191,11 +198,13 @@ class MetaDogfood(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            with self.assertRaises(SystemExit):
+                bl.main(["seal", "-n", "3", "--repo", str(repo), "--notes", "meta"])
             self.assertEqual(
-                bl.main(["seal", "-n", "3", "--repo", str(repo), "--notes", "meta"]),
+                bl.main(["seal", "-n", "0", "--repo", str(repo), "--notes", "meta"]),
                 0,
             )
-            text = (repo / "BETTERMENT-3.md").read_text(encoding="utf-8")
+            text = (repo / "BETTERMENT-0.md").read_text(encoding="utf-8")
             self.assertIn(f"betterment-loop `{bl.__version__}`", text)
             self.assertIn("meta", text)
 

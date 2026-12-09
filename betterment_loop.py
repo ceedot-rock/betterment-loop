@@ -23,9 +23,12 @@ metric per line). Lower is better unless the metric name is listed in
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
 import json
 import locale
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -107,9 +110,60 @@ def load_journal(repo: Path) -> list[dict]:
     return data
 
 
+_REDACT_RE = re.compile(
+    r"(?i)(bearer\s+|token[\"'=:\s]*|api[_-]?key[\"'=:\s]*|secret[\"'=:\s]*|password[\"'=:\s]*)[A-Za-z0-9._\-]{6,}|"
+    r"\b(?:ghp|gho|sk|xai)-[A-Za-z0-9._\-]{8,}\b"
+)
+
+
+def _redact(text: str) -> str:
+    return _REDACT_RE.sub(lambda m: (m.group(1) or "") + "[REDACTED]", text)
+
+
+def _accepted(entries: list[dict]) -> list[dict]:
+    out, seen = [], set()
+    for e in entries:
+        if e.get("label") == "baseline" or e.get("counted") is False:
+            continue
+        if not e.get("tests_pass") or not _gates_ok(e) or not _bench_ok(e):
+            continue
+        sha = e.get("sha")
+        if not sha or sha in seen:
+            continue
+        seen.add(sha); out.append(e)
+    return out
+
+
+@contextlib.contextmanager
+def _journal_lock(repo: Path):
+    path = repo / JOURNAL
+    path.parent.mkdir(exist_ok=True)
+    lock = path.with_suffix(".lock")
+    fd = None
+    deadline = time.time() + 10
+    while fd is None:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if time.time() > deadline:
+                raise SystemExit(f"journal locked: {lock}")
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        os.close(fd); lock.unlink(missing_ok=True)
+
+
 def save_journal(repo: Path, entries: list[dict]) -> None:
     path = repo / JOURNAL
     path.parent.mkdir(exist_ok=True)
+    prev = ""
+    for i, e in enumerate(entries):
+        e["seq"] = i; e["prev_hash"] = prev
+        canonical = json.dumps({k: v for k, v in e.items() if k != "entry_hash"},
+                               sort_keys=True, separators=(",", ":"))
+        e["entry_hash"] = hashlib.sha256(canonical.encode()).hexdigest()
+        prev = e["entry_hash"]
     payload = json.dumps(entries, indent=2) + "\n"
     # Atomic replace so a crashed pass does not truncate the journal.
     fd, tmp_name = tempfile.mkstemp(
@@ -157,16 +211,16 @@ def measure(repo: Path, config: dict, label: str) -> dict:
         gates.append({
             "cmd": gate_cmd,
             "exit": code,
-            "tail": gout.strip().splitlines()[-1:] if gout.strip() else [],
+            "tail": [_redact(x) for x in gout.strip().splitlines()[-1:]] if gout.strip() else [],
         })
     bench_metrics: dict[str, float] = {}
     bench_exit = None
     if config.get("bench_cmd"):
         bench_exit, bench_out = run(config["bench_cmd"], repo, timeout=timeout)
         bench_metrics = parse_bench(bench_out)
-    lines = test_out.strip().splitlines()
+    lines = [_redact(x) for x in test_out.strip().splitlines()]
     return {
-        "label": label,
+        "label": _redact(label),
         "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "sha": git(["rev-parse", "--short", "HEAD"], repo, check=False),
         "tests_pass": test_code == 0,
@@ -233,10 +287,12 @@ def _bench_ok(entry: dict) -> bool:
 
 def cmd_baseline(args: argparse.Namespace) -> int:
     repo = _repo_arg(args)
+    existing = load_journal(repo)
+    if any(e.get("label") != "baseline" for e in existing):
+        raise SystemExit("journal already has passes; refusing to re-baseline")
     entry = measure(repo, load_config(repo), "baseline")
-    entries = [e for e in load_journal(repo) if e["label"] != "baseline"]
-    entries.insert(0, entry)
-    save_journal(repo, entries)
+    with _journal_lock(repo):
+        save_journal(repo, [entry])
     print(
         f"baseline @ {entry['sha']}: tests_pass={entry['tests_pass']} "
         f"bench={entry['bench']} bench_exit={entry.get('bench_exit')}"
@@ -248,17 +304,21 @@ def cmd_baseline(args: argparse.Namespace) -> int:
 def cmd_pass(args: argparse.Namespace) -> int:
     repo = _repo_arg(args)
     cfg = load_config(repo)
-    if not args.allow_dirty:
-        dirty = git(["status", "--porcelain"], repo, check=False)
-        if dirty.strip():
-            print(
-                "WARN: working tree dirty — commit the pass change first, "
-                "or pass --allow-dirty"
-            )
+    prior = load_journal(repo)
+    if not any(e.get("label") == "baseline" for e in prior):
+        raise SystemExit("no baseline in journal - run `baseline` first")
+    dirty = git(["status", "--porcelain"], repo, check=False).strip()
+    if dirty and not args.allow_dirty:
+        raise SystemExit("working tree dirty; commit the pass change first or pass --allow-dirty (attempts never count)")
+    head = git(["rev-parse", "--short", "HEAD"], repo, check=False)
+    accepted = _accepted(prior)
+    if head and accepted and accepted[-1].get("sha") == head and not args.allow_dirty:
+        raise SystemExit("HEAD unchanged since last accepted pass; refusing duplicate pass")
     entry = measure(repo, cfg, args.title)
-    entries = load_journal(repo)
-    entries.append(entry)
-    save_journal(repo, entries)
+    healthy = entry["tests_pass"] and _gates_ok(entry) and _bench_ok(entry)
+    entry["counted"] = bool(healthy and not dirty)
+    with _journal_lock(repo):
+        entries = load_journal(repo); entries.append(entry); save_journal(repo, entries)
     base = next((e for e in entries if e["label"] == "baseline"), None)
     print(f"pass '{args.title}' @ {entry['sha']}: tests_pass={entry['tests_pass']}")
     hib = set(cfg.get("higher_is_better") or [])
@@ -286,13 +346,16 @@ def cmd_report(args: argparse.Namespace) -> int:
     entries = load_journal(repo)
     if not entries:
         raise SystemExit("journal is empty - run `baseline` first")
-    base, last = entries[0], entries[-1]
+    base = next((e for e in entries if e.get("label") == "baseline"), None)
+    if base is None:
+        raise SystemExit("journal has no baseline entry")
+    last = entries[-1]
     lines = [
         "# Betterment loop report",
         "",
         f"Base: `{base['sha']}` ({base['time']}) · "
         f"Head: `{last['sha']}` ({last['time']}) · "
-        f"Passes recorded: {len(entries) - 1}",
+        f"Accepted passes: {len(_accepted(entries))} (attempts excluded)",
         "",
         "| metric | baseline | final | ratio |",
         "|---|---|---|---|",
@@ -346,10 +409,18 @@ def cmd_seal(args: argparse.Namespace) -> int:
     """Write BETTERMENT-N.md from the journal (document seal)."""
     repo = _repo_arg(args)
     entries = load_journal(repo)
-    if not entries:
-        raise SystemExit("journal is empty - run `baseline` first")
-    n = args.n if args.n is not None else max(0, len(entries) - 1)
+    if not any(e.get("label") == "baseline" for e in entries):
+        raise SystemExit("journal has no baseline entry - refusing to seal")
+    accepted = _accepted(entries)
+    cfg = load_config(repo) if (repo / CONFIG).exists() else {}
+    offset = int(cfg.get("seal_offset") or 0)
+    expected = len(accepted) + offset
+    if args.n is not None and args.n != expected:
+        raise SystemExit(f"seal number {args.n} != accepted passes {len(accepted)} + offset {offset}")
+    n = expected
     path = repo / f"BETTERMENT-{n}.md"
+    if path.exists():
+        raise SystemExit(f"seal already exists: {path}")
     lines = [
         f"# Betterment loop ×{n}",
         "",
