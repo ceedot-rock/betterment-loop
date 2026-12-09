@@ -44,7 +44,7 @@ python betterment_loop.py seal -n N --repo <repo> --notes "summary"
 
 | file | purpose |
 |---|---|
-| `betterment_loop.py` | stdlib-only harness (v0.2.0) |
+| `betterment_loop.py` | stdlib-only harness (v0.3.1) |
 | `PLAYBOOK.md` | discipline: ground rules, loop steps, agent kickoff |
 | `DESIGN.md` | vNext design: shared kernel, all 20 loop families, migration |
 | `PRODUCTIZATION.md` | proposed internal owner license and paid loop bundles |
